@@ -1,5 +1,10 @@
 # The sum-product conjecture is false for real numbers
 
+> [!NOTE]
+> **Status: frozen.** This is a finished formalization artifact. It is verified on
+> **Lean v4.31.0-rc1 / Mathlib v4.31.0-rc1** (see `lean-toolchain` and `lakefile.toml`) and is
+> frozen there: it does not track new Lean releases.
+
 A Lean 4 / Mathlib formalization of the main result of
 
 > T. F. Bloom, W. Sawin, C. Schildkraut, D. Zhelezov,
@@ -105,7 +110,7 @@ dependency.
 - **Lean source**: ≈ 18,500 lines — ≈ 5,800 in `SumProduct/` and ≈ 12,700 in the
   `DedekindZeta` support library (`DedekindZeta/`);
   ≈ 230 declarations.
-- **Toolchain**: Lean 4 / Mathlib `v4.30.0`; the proof is conditional on one explicit classical
+- **Toolchain**: Lean 4 / Mathlib `v4.31.0-rc1`; the proof is conditional on one explicit classical
   hypothesis (Martinet's Theorem 3.2).
 - **Production**: built by AI agents in five recorded phases between 2026-05-30 and 2026-06-03; see
   [`formalization.yaml`](formalization.yaml) for the per-phase tooling, models, wall-time, and cost.
@@ -119,7 +124,7 @@ lake exe cache get   # fetch the Mathlib build cache
 lake build
 ```
 
-Requires the Lean toolchain pinned in `lean-toolchain` and Mathlib `v4.30.0` (see `lakefile.toml`).
+Requires the Lean toolchain pinned in `lean-toolchain` and Mathlib `v4.31.0-rc1` (see `lakefile.toml`).
 The in-repository `DedekindZeta` library builds as part of this package; no external dependency is
 needed.
 
@@ -135,12 +140,12 @@ Both `Challenge.lean` and `Solution.lean` state the Martinet-towers hypothesis e
 solution theorem delegates to the project theorem `SumProduct.sumProduct_false`.
 
 Use a `leanprover/comparator` checkout whose toolchain matches this project (currently the
-`v4.30.0` tag), plus `landrun` on `PATH`:
+`v4.31.0-rc1` tag), plus `landrun` on `PATH`:
 
 ```sh
 COMPARATOR_DIR=$(mktemp -d /tmp/comparator.XXXXXX)
 git clone https://github.com/leanprover/comparator "$COMPARATOR_DIR"
-git -C "$COMPARATOR_DIR" checkout v4.30.0
+git -C "$COMPARATOR_DIR" checkout v4.31.0-rc1
 scripts/verify-sum-product-with-comparator.sh "$COMPARATOR_DIR"
 ```
 
